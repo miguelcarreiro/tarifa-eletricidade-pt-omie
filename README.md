@@ -40,7 +40,7 @@ tarifa-eletricidade-pt-omie/
 
 * **Python 3.8+** (os *scripts* não necessitam de `pip install` — usam apenas a biblioteca padrão).
 * **Consumos E-REDES (15 min):** Ficheiros `.xlsx` exportados do [Balcão Digital da E-REDES](https://balcaodigital.e-redes.pt/).
-* **Perfis de Perdas E-REDES:** Ficheiro anual oficial `Perfis_Perdas_E-REDES_<ANO>.xlsx` para o ano em análise.
+* **Perfis de Perdas E-REDES:** Descarregar o ficheiro `"Perfis de Perdas <ano>"` (`Perfis_Perdas_E-REDES_<ANO>.xlsx`) na [página oficial de Perfis de Consumo da E-REDES](https://www.e-redes.pt/pt-pt/clientes-e-parceiros/comercializadores/perfis-de-consumo).
 * **Parâmetros tarifários:**
   * Preços da **Tarifa Fixa** (energia `€/kWh`, potência `€/dia` e eventuais descontos `%`).
   * Ficha de Informação Normalizada (**FIN**) da tarifa indexada (ex.: `K1`, `K2`, `K3` da EDP Comercial) e valores **TAR ERSE** do respetivo ano e potência contratada (`kVA`).

@@ -57,6 +57,8 @@ O OMIE opera na hora oficial espanhola (**CET = UTC+1**, **CEST = UTC+2**), enqu
 
 ## 4. Perfis de Perdas E-REDES (`Perfis_Perdas_E-REDES_YYYY.xlsx`)
 
+* **Fonte oficial:** Descarregar o ficheiro **`"Perfis de Perdas <ano>"`** na página oficial da E-REDES:
+  `https://www.e-redes.pt/pt-pt/clientes-e-parceiros/comercializadores/perfis-de-consumo`
 * **Estrutura típica da folha principal:**
   * Coluna `B`: Data (serial Excel); Coluna `C`: Dia da semana; Coluna `D`: Hora (`00:15` .. `00:00`, `35.040` linhas em ano não bissexto).
   * Coluna `E`: `BT` (Baixa Tensão)
