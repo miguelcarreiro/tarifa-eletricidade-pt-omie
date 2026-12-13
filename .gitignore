@@ -1,0 +1,17 @@
+# Python caches & ambientes virtuais
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Sistema operativo & editores
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dados locais de utilizador e outputs OMIE / E-REDES
+omie_*/
+*.xlsx
+*.csv
+*.json
