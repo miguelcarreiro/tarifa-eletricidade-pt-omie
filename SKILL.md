@@ -25,7 +25,7 @@ Antes de iniciar qualquer simulação, confirmar com o utilizador ou no workspac
 2. **Potência contratada (kVA):** Ex.: `3,45`, `4,60`, `5,75` ou `6,90 kVA` (define o escalão das TAR e a elegibilidade para IVA a 6%).
 3. **Tarifa Fixa a comparar (s/ IVA):** Preço da energia (`€/kWh`, Simples e/ou Bi-Horária Vazio + Fora de Vazio), termo de potência (`€/dia`) e eventuais descontos percentuais (`%`), confirmando sempre se o valor de potência já inclui TAR ou é apenas margem sobre a TAR.
 4. **Ficha de Informação Normalizada (FIN) da tarifa indexada:** Ex.: `fin-indexada.pdf` da EDP Comercial (`K1`, `K2`, `K3`), confirmando o ano em vigor.
-5. **Perfis de Perdas E-REDES:** Descarregar `"Perfis de Perdas <ano>"` (`Perfis_Perdas_E-REDES_<ANO>.xlsx`) a partir da [página de Perfis de Consumo da E-REDES](https://www.e-redes.pt/pt-pt/clientes-e-parceiros/comercializadores/perfis-de-consumo) (colunas `BT`, `MT`, `AT`, `AT/RNT`).
+5. **Perfis de Perdas E-REDES:** Descarregar o ficheiro `Perfis_Perdas_E-REDES_<ANO>.xlsx` a partir da [página de Perfis de Consumo da E-REDES](https://www.e-redes.pt/pt-pt/clientes-e-parceiros/comercializadores/perfis-de-consumo) (colunas `BT`, `MT`, `AT`, `AT/RNT`).
 6. **TAR ERSE do ano em análise:** `TAR_Potência` (`€/dia`), `TAR_Energia Simples` (`€/kWh`) e, se aplicável, `TAR_Energia Bi-Horária` (Vazio / Fora de Vazio).
 7. **Contexto operacional:** Avarias passadas a normalizar (ex.: bombas em falha contínua) ou novas cargas simuladas (termoacumuladores em horário de madrugada vs. solar, VE, etc.).
 
