@@ -19,10 +19,13 @@
   ```
   * Colunas separadas por `;`: `Ano;Mês;Dia;Período;Preço_PT (€/MWh);Preço_ES (€/MWh);`.
   * Valores podem ser negativos ou zero (ex.: excesso solar/eólico/hídrico).
-  * **Número de períodos (desde a transição quarto-horária do Mercado Diário):**
-    * Dias normais: `96` períodos (`1..96`).
-    * Mudança para hora de verão (último domingo de março): `92` períodos (`1..92`).
-    * Mudança para hora de inverno (último domingo de outubro): `100` períodos (`1..100`).
+  * **Transição para 15 minutos (outubro de 2025):**
+    * O Mercado Diário OMIE passou de resolução horária (`24` períodos/dia) para **resolução quarto-horária (`96` períodos/dia) em outubro de 2025**.
+    * **A partir de outubro de 2025 (e ano completo de 2026 em diante):**
+      * Dias normais: `96` períodos (`1..96`).
+      * Mudança para hora de verão (último domingo de março): `92` períodos (`1..92`).
+      * Mudança para hora de inverno (último domingo de outubro): `100` períodos (`1..100`).
+    * **Antes de outubro de 2025:** Os ficheiros têm `24` períodos horários (`23` em março / `25` em outubro). Caso pretenda simular anos anteriores, repetir cada valor horário pelos respetivos 4 intervalos de 15 minutos após conversão para UTC.
 
 ---
 
@@ -41,7 +44,8 @@ O OMIE opera na hora oficial espanhola (**CET = UTC+1**, **CEST = UTC+2**), enqu
 
 ## 3. Consumos E-REDES (`.xlsx` Quarto-Horários)
 
-* **Estrutura:** Ficheiros `.xlsx` descarregados do Balcão Digital E-REDES (`Dados_<CPE>_*.xlsx`) com colunas:
+* **Como exportar:** No [Balcão Digital da E-REDES](https://balcaodigital.e-redes.pt/): *"Os meus locais"* → *"Produção, consumos e potências"* → *"Consultar histórico"* → selecionar o local → *"Exportar Excel"* → *"Exportação diagrama atual"* ou *"Escolher uma data até um ano"*.
+* **Estrutura:** Ficheiros `.xlsx` (`Dados_<CPE>_*.xlsx`) com colunas:
   * `Data` (`YYYY/MM/DD`), `Hora` (`HH:MM` — **fim do intervalo** de 15 min!), `Consumo Registado, Ativa (kW)`.
 * **Conversão para kWh e início do intervalo:**
   * `dt_start_local = datetime.strptime(f"{data} {hora}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)`
@@ -67,5 +71,9 @@ O OMIE opera na hora oficial espanhola (**CET = UTC+1**, **CEST = UTC+2**), enqu
   * Coluna `H`: `AT/RNT 1` (Rede Nacional de Transporte)
   * Coluna `I`: `MAT 1` (Muito Alta Tensão — apenas para ligações aplicáveis em MAT)
 * **Fator de ajustamento composto para Baixa Tensão Normal (BTN):**
-  $$\text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i}) \times (1 + p_{\text{MT}, i}) \times (1 + p_{\text{AT}, i}) \times (1 + p_{\text{AT/RNT}, i})$$
-  * Em 2026, a média anual do fator composto BTN situa-se em **`1,1531`** (`15,31%`), variando tipicamente entre `~12,4%` na madrugada e `~18,7%` na ponta da noite (`20h`). Usar apenas a coluna `BT` (`~7–9%`) subestimaria substancialmente o custo indexado.
+
+```math
+\text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i}) \times (1 + p_{\text{MT}, i}) \times (1 + p_{\text{AT}, i}) \times (1 + p_{\text{AT/RNT}, i})
+```
+
+* Em 2026, a média anual do fator composto BTN situa-se em **`1,1531`** (`15,31%`), variando tipicamente entre `~12,4%` na madrugada e `~18,7%` na ponta da noite (`20h`). Usar apenas a coluna `BT` (`~7–9%`) subestimaria substancialmente o custo indexado.
