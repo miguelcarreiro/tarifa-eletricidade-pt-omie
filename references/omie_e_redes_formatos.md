@@ -72,8 +72,8 @@ O OMIE opera na hora oficial espanhola (**CET = UTC+1**, **CEST = UTC+2**), enqu
   * Coluna `I`: `MAT 1` (Muito Alta Tensão — apenas para ligações aplicáveis em MAT)
 * **Fator de ajustamento composto para Baixa Tensão Normal (BTN):**
 
-```math
-\text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i}) \times (1 + p_{\text{MT}, i}) \times (1 + p_{\text{AT}, i}) \times (1 + p_{\text{AT/RNT}, i})
-```
+  ```math
+  \text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i}) \times (1 + p_{\text{MT}, i}) \times (1 + p_{\text{AT}, i}) \times (1 + p_{\text{AT/RNT}, i})
+  ```
 
-* Em 2026, a média anual do fator composto BTN situa-se em **`1,1531`** (`15,31%`), variando tipicamente entre `~12,4%` na madrugada e `~18,7%` na ponta da noite (`20h`). Usar apenas a coluna `BT` (`~7–9%`) subestimaria substancialmente o custo indexado.
+  * Em 2026, a média anual do fator composto BTN situa-se em **`1,1531`** (`15,31%`), variando tipicamente entre `~12,4%` na madrugada e `~18,7%` na ponta da noite (`20h`). Usar apenas a coluna `BT` (`~7–9%`) subestimaria substancialmente o custo indexado.

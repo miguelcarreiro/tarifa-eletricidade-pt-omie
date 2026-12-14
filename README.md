@@ -13,11 +13,11 @@ Ao ativar esta skill num agente de IA, o agente fica equipado para executar de p
 3. **Leitura de ficheiros E-REDES sem dependências externas:** Lê os `.xlsx` de consumos (15 min) e o ficheiro oficial `Perfis_Perdas_E-REDES_<ANO>.xlsx` apenas com a biblioteca padrão do Python (tratando corretamente células `inlineStr` usadas pela E-REDES).
 4. **Cálculo de perdas compostas e fórmula da EDP Comercial Indexada:** calcula o preço quarto-horário sem IVA através da fórmula oficial da FIN combinada com o fator composto das 4 redes até Baixa Tensão (`BT × MT × AT × AT/RNT`) e as TAR ERSE:
 
-```math
-P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorPerdas}_{\text{BT}, i} \times K_1 + K_2 + \text{TAR}_{\text{Energia}}
-```
+   ```math
+   P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorPerdas}_{\text{BT}, i} \times K_1 + K_2 + \text{TAR}_{\text{Energia}}
+   ```
 
-   com $\text{FatorPerdas}_{\text{BT}, i} = (1+p_{\text{BT}})(1+p_{\text{MT}})(1+p_{\text{AT}})(1+p_{\text{AT/RNT}})$ e termo fixo de potência $\text{TAR}_{\text{Potência}} + K_3$. *(Também pode ser adaptada a outros comercializadores indexados — ex.: Coopérnico, Luzboa, Plenitude ou Repsol — bastando fornecer a respetiva FIN ao agente).*
+   com `FatorPerdas_BT = (1 + p_BT) × (1 + p_MT) × (1 + p_AT) × (1 + p_AT/RNT)` e termo fixo de potência `TAR_Potência + K3`. *(Também pode ser adaptada a outros comercializadores indexados — ex.: Coopérnico, Luzboa, Plenitude ou Repsol — bastando fornecer a respetiva FIN ao agente).*
 5. **Simulação de Tarifa Fixa Simples, Bi-Horária (Diária e Semanal) e Tri-Horária:** Compara a tarifa fixa do utilizador (com descontos percentuais e sensibilidade no termo de potência), distingue explicitamente o **Ciclo Diário** (`22h–08h`) do **Ciclo Semanal** (incluindo blocos de sábado e **domingo 24h em vazio**), suporta **Tri-Horária** (Ponta, Cheias e Vazio) e estima opções Bi-Horárias através do *spread* oficial ERSE quando ainda não existe cotação fechada — alertando para as **alterações faseadas dos períodos horários previstas pela ERSE a partir de 2027**.
 6. **Fiscalidade portuguesa (`Lei n.º 38/2024`):** Aplica o IVA escalonado **mês a mês** para potências `≤ 6,90 kVA`: **6%** nos primeiros `200 × (dias do mês / 30)` kWh (ou **`300 × (dias do mês / 30)` kWh para famílias numerosas** com 5 ou mais elementos) e **23%** no excedente. Na componente fixa de potência, o escalão reduzido de **6% aplica-se especificamente até `3,45 kVA` inclusive** (a partir de `4,60 kVA`, paga 23% IVA na totalidade).
 7. **Diagnóstico de cargas ("curva de pato" solar vs. madrugada):** Avalia o impacto de deslocar cargas flexíveis (ex.: termoacumuladores programados para a madrugada ou com aquecimento automático matinal, ou carregamento noturno de veículos elétricos) entre a madrugada e o bloco solar (`10h–15h`).

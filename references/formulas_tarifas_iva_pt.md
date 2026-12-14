@@ -9,7 +9,7 @@ P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorP
 ```
 
 * **`POMIE_i`:** Preço do mercado diário em Portugal (`€/MWh`), dividido por `1000` para converter em `€/kWh`.
-* **`FatorPerdas_BT, i`:** Produto composto $(1+p_{\text{BT}})(1+p_{\text{MT}})(1+p_{\text{AT}})(1+p_{\text{AT/RNT}})$ dos perfis oficiais E-REDES.
+* **`FatorPerdas_BT, i`:** Produto composto `(1 + p_BT)(1 + p_MT)(1 + p_AT)(1 + p_AT/RNT)` dos perfis oficiais E-REDES.
 * **`K1` (fator variável ligado ao preço):** `1,08` na FIN de referência 2026 da EDP Comercial.
 * **`K2` (margem variável em `€/kWh`):** `0,0185 €/kWh` s/ IVA na FIN de referência 2026.
 * **`TAR_Energia, i`:** Tarifa de Acesso às Redes publicada anualmente pela ERSE para o nível de tensão e opção horária (confirmar no [site da ERSE](https://www.erse.pt/) → *Eletricidade* → *Tarifas e Preços* → *Tarifas de Acesso às Redes*).
@@ -23,7 +23,7 @@ P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorP
 ```
 
 * **`K3` (custo fixo diário da retalhista):** `0,1171 €/dia` s/ IVA na FIN de referência 2026.
-* **Referência ERSE 2026 (`BTN 5,75 kVA`):** `TAR_Potência = 0,2864 €/dia` $\Rightarrow$ **`0,4035 €/dia`** s/ IVA (`181,15 €/ano` c/ 23% IVA).
+* **Referência ERSE 2026 (`BTN 5,75 kVA`):** `TAR_Potência = 0,2864 €/dia` → **`0,4035 €/dia`** s/ IVA (`181,15 €/ano` c/ 23% IVA).
 
 ---
 
@@ -36,14 +36,14 @@ P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorP
   2. **Apenas margem/desconto** face à TAR (`TAR_Potência + margem`). Se houver dúvida, reportar ambos como análise de sensibilidade.
 
 ### Estimativa de Tarifa Fixa Bi-Horária por Spread Oficial ERSE
-Quando o cliente já conhece a sua tarifa Fixa Simples mas ainda não tem cotação fechada para Fixa Bi-Horária, estimar os preços Bi-Horários multiplicando o preço Simples líquido ($P_{\text{simples}}$) pelo rácio oficial ERSE do ano entre Bi-Horária e Simples (referência ERSE 2026, revisão de outubro, BTN `5,75 kVA` s/ IVA: Simples `0,1711`, Vazio `0,1143`, Fora de Vazio `0,2045`):
-* **Vazio:** $P_{\text{simples}} \times (0{,}1143 / 0{,}1711) \approx P_{\text{simples}} \times 0{,}6680$
-* **Fora de Vazio:** $P_{\text{simples}} \times (0{,}2045 / 0{,}1711) \approx P_{\text{simples}} \times 1{,}1952$
+Quando o cliente já conhece a sua tarifa Fixa Simples mas ainda não tem cotação fechada para Fixa Bi-Horária, estimar os preços Bi-Horários multiplicando o preço Simples líquido (`P_simples`) pelo rácio oficial ERSE do ano entre Bi-Horária e Simples (referência ERSE 2026, revisão de outubro, BTN `5,75 kVA` s/ IVA: Simples `0,1711`, Vazio `0,1143`, Fora de Vazio `0,2045`):
+* **Vazio:** `P_simples × (0,1143 / 0,1711) ≈ P_simples × 0,6680`
+* **Fora de Vazio:** `P_simples × (0,2045 / 0,1711) ≈ P_simples × 1,1952`
 * **Ponto de equilíbrio (*break-even*) em Vazio:**
 
-```math
-w_{\text{eq}} = \frac{1{,}1952 - 1{,}0000}{1{,}1952 - 0{,}6680} \approx 37{,}0\%
-```
+  ```math
+  w_{\text{eq}} = \frac{1{,}1952 - 1{,}0000}{1{,}1952 - 0{,}6680} \approx 37{,}0\%
+  ```
 
   Acima de `~37%` do consumo anual em horas de Vazio, a Bi-Horária tende a bater a Simples; abaixo disso, a Simples é mais barata.
 
@@ -69,14 +69,14 @@ w_{\text{eq}} = \frac{1{,}1952 - 1{,}0000}{1{,}1952 - 0{,}6680} \approx 37{,}0\%
 1. **IVA Escalonado na Energia (para potência contratada `≤ 6,90 kVA`):**
    * Calcular **por período de faturação mensal** (nunca no total anual!):
 
-```math
-\text{Limiar}_{6\%} = K_{\text{base}} \times \frac{\text{dias do mês}}{30}\text{ kWh}
-```
+     ```math
+     \text{Limiar}_{6\%} = K_{\text{base}} \times \frac{\text{dias do mês}}{30}\text{ kWh}
+     ```
 
    * **Regime normal (`K_base = 200 kWh / 30 dias`):** `186,7` kWh em fev (28d); `200,0` kWh em meses de 30d; `206,7` kWh em meses de 31d.
    * **Famílias numerosas (`K_base = 300 kWh / 30 dias`, agregados com 5 ou mais elementos e potência `≤ 6,90 kVA`):** `280,0` kWh em fev (28d); `300,0` kWh em meses de 30d; `310,0` kWh em meses de 31d.
-   * Os primeiros $\min(\text{kWh mês}, \text{Limiar 6\%})$ pagam **6% IVA**; todo o consumo acima do limiar paga **23% IVA**.
-   * Em tarifas com preço quarto-horário (Indexada, Bi-Horária ou Tri-Horária), calcular primeiro o custo mensal sem IVA e o preço médio ponderado mensal $\bar{p} = \text{Custo sem IVA mês} / \text{kWh mês}$, aplicando $\bar{p} \times (1{,}06 \cdot k_6 + 1{,}23 \cdot k_{23})$.
+   * Os primeiros `min(kWh_mês, Limiar_6%)` pagam **6% IVA**; todo o consumo acima do limiar paga **23% IVA**.
+   * Em tarifas com preço quarto-horário (Indexada, Bi-Horária ou Tri-Horária), calcular primeiro o custo mensal sem IVA e o preço médio ponderado mensal `p_médio = Custo_sem_IVA_mês / kWh_mês`, aplicando `p_médio × (1,06 × k_6 + 1,23 × k_23)`.
    * Para potências **`> 6,90 kVA`** (ex.: `10,35 kVA`), **100% da energia paga 23% IVA**, independentemente do agregado familiar.
 2. **IVA no Termo de Potência Contratada:**
    * **Exclusivamente até `3,45 kVA` inclusive** (`1,15`, `2,30` e `3,45 kVA`): a componente regulada de acesso beneficia da taxa reduzida de **6% IVA**.
@@ -88,5 +88,5 @@ w_{\text{eq}} = \frac{1{,}1952 - 1{,}0000}{1{,}1952 - 0{,}6680} \approx 37{,}0\%
 
 ## 4. Boas Práticas de Diagnóstico ("Curva de Pato" Solar vs. Madrugada)
 
-* **Solar vs. Madrugada no OMIE PT:** Com a penetração solar ibérica (verificado em 2026), os preços OMIE mais baixos concentram-se entre as **`10h00` e as `15h00`** (média `~36–48 €/MWh` em 2026 $\Rightarrow$ `~0,125–0,139 €/kWh` s/ IVA final), enquanto a **madrugada (`00h–07h`)** manteve médias de `107–129 €/MWh` (`~0,209–0,236 €/kWh` s/ IVA final).
+* **Solar vs. Madrugada no OMIE PT:** Com a penetração solar ibérica (verificado em 2026), os preços OMIE mais baixos concentram-se entre as **`10h00` e as `15h00`** (média `~36–48 €/MWh` em 2026 → `~0,125–0,139 €/kWh` s/ IVA final), enquanto a **madrugada (`00h–07h`)** manteve médias de `107–129 €/MWh` (`~0,209–0,236 €/kWh` s/ IVA final).
 * **Implicação prática:** Agendar termoacumuladores para a madrugada (ou usar aquecimento automático matinal) e carregar veículos elétricos à noite **protege uma tarifa Fixa Bi-Horária**, mas **aumenta o custo numa tarifa Indexada** em anos com preços noturnos elevados no mercado grossista; só cargas flexíveis no bloco solar `10h–15h` (ou autoconsumo fotovoltaico) mitigam a exposição ao indexado.

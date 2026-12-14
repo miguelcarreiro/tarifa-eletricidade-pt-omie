@@ -64,17 +64,17 @@ Nunca alinhar OMIE, E-REDES e Perdas diretamente pela hora impressa sem converte
 
 1. **Perdas Compostas BT (não usar só a coluna BT!):**
 
-```math
-\text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i})(1 + p_{\text{MT}, i})(1 + p_{\text{AT}, i})(1 + p_{\text{AT/RNT}, i})
-```
+   ```math
+   \text{FatorPerdas}_{\text{BT}, i} = (1 + p_{\text{BT}, i})(1 + p_{\text{MT}, i})(1 + p_{\text{AT}, i})(1 + p_{\text{AT/RNT}, i})
+   ```
 
 2. **Preço Indexado EDP Comercial por slot de 15 min (sem IVA):**
 
-```math
-P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorPerdas}_{\text{BT}, i} \times K_1 + K_2 + \text{TAR}_{\text{Energia}}
-```
+   ```math
+   P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorPerdas}_{\text{BT}, i} \times K_1 + K_2 + \text{TAR}_{\text{Energia}}
+   ```
 
-   * **Termo de potência (sem IVA):** $\text{TAR}_{\text{Potência}} + K_3$.
+   * **Termo de potência (sem IVA):** `TAR_Potência + K3`.
    * *(Para outros comercializadores indexados, adaptar esta expressão aos coeficientes da respetiva FIN).*
 
 3. **Tarifa Fixa (Simples, Bi-Horária e Tri-Horária):**
@@ -88,7 +88,7 @@ P_{\text{idx}, i} = \left(\frac{\text{POMIE}_i}{1000}\right) \times \text{FatorP
 
 4. **IVA Escalonado Mensal (`Lei n.º 38/2024`):**
    * **Energia (`≤ 6,90 kVA`):** Aplicar **mês a mês** (nunca no agregado anual). O limiar a **6% IVA** é `200 × (dias do mês / 30)` kWh no regime normal (`186,7` kWh em fev 28d; `200,0` em 30d; `206,7` em 31d), ou **`300 × (dias do mês / 30)` kWh para famílias numerosas (`5+` elementos)** (`280,0` / `300,0` / `310,0` kWh). O consumo excedente paga **23% IVA**. Acima de `6,90 kVA` (ex.: `10,35 kVA`), **100% da energia paga 23% IVA**.
-   * Em tarifas com preço variável (Indexada, Bi-Horária ou Tri-Horária), calcular primeiro o custo mensal sem IVA e a média ponderada do mês $\bar{p} = \text{Custo sem IVA}_{\text{mês}} / \text{kWh}_{\text{mês}}$ antes de aplicar `1,06` e `1,23` aos dois escalões.
+   * Em tarifas com preço variável (Indexada, Bi-Horária ou Tri-Horária), calcular primeiro o custo mensal sem IVA e a média ponderada do mês `p_médio = Custo_sem_IVA_mês / kWh_mês` antes de aplicar `1,06` e `1,23` aos dois escalões.
    * **Termo fixo de potência:** A taxa reduzida de **6% IVA** na componente regulada de acesso aplica-se **especificamente até `3,45 kVA` inclusive**; para potências superiores (`4,60`, `5,75`, `6,90 kVA`, etc.), **100% do termo de potência paga 23% IVA**.
    * Encargos regulados constantes entre comercializadores (**IEC**, **taxa DGEG** e **CAV**) cancelam-se na diferença entre tarifas, mas devem ser referidos em nota caso se compare com o total de uma fatura.
 
